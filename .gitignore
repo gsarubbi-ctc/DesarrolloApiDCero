@@ -3,6 +3,7 @@ config/.env
 logs/
 build/
 dist/
+*.spec
 __pycache__/
 *.egg-info/
 .pytest_cache/

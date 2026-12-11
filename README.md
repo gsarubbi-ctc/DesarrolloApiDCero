@@ -78,20 +78,60 @@ se ejecutan con:
 
 ## Despliegue
 
-1. Aplicar a la base los scripts de `sql/`, todos, ordenados
-   alfabéticamente por ruta. Son idempotentes: se pueden aplicar en cada
-   despliegue.
-2. Primer despliegue: en el host, completar `config/config.toml` y
-   `config/.env` a partir de sus ejemplos.
-3. Despliegues siguientes: reemplazar el código y conservar `config/`.
-4. Se distribuye como ejecutable de Windows (PyInstaller, modo onedir) que
-   corre como servicio de Windows. `sql/` no va en el ejecutable.
-5. Detrás del proxy, configurar el mismo prefijo en `api.root_path`.
+### Armar el ejecutable
+
+Se distribuye como ejecutable de Windows (PyInstaller, modo onedir). Se arma
+en Windows, con el entorno instalado con el extra `build`:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -e ".[dev,build]"
+scripts\build.ps1
+```
+
+El script deja `dist\desarrollo_api_dcero\` con el ejecutable y `config\` con
+`config.example.toml` y `.env.example` (sin configuración real ni secretos),
+corre el test de humo (levanta el ejecutable y verifica que `/health`
+responda) y borra `build\` y el `.spec` aunque falle. `sql/` no va en el
+ejecutable.
+
+### Aplicar la base
+
+Aplicar a la base los scripts de `sql/`, todos, ordenados alfabéticamente por
+ruta. Son idempotentes: se pueden aplicar en cada despliegue, y se aplican
+por separado del ejecutable (por ejemplo, con `sqlcmd -S <servidor> -d <base>
+-i <script>` para cada uno).
+
+### Instalar en el host
+
+1. Primer despliegue: copiar la carpeta `desarrollo_api_dcero` al host, y en
+   `config\` copiar `config.example.toml` a `config.toml` y `.env.example` a
+   `.env`; completar ambos (los secretos pueden ir también como variables de
+   entorno del servicio).
+2. Despliegues siguientes: reemplazar todo menos `config\`.
+3. Detrás del proxy, configurar el mismo prefijo en `api.root_path`.
+
+### Instalar como servicio de Windows
+
+La API corre como servicio de Windows que ejecuta el binario. Con un
+administrador de servicios como NSSM (`nssm.exe` debe estar disponible en el
+host):
+
+```powershell
+nssm install DesarrolloApiDCero "C:\servicios\desarrollo_api_dcero\desarrollo_api_dcero.exe"
+nssm set DesarrolloApiDCero AppDirectory "C:\servicios\desarrollo_api_dcero"
+nssm set DesarrolloApiDCero Start SERVICE_AUTO_START
+nssm start DesarrolloApiDCero
+```
+
+Para detenerlo o quitarlo: `nssm stop DesarrolloApiDCero` y
+`nssm remove DesarrolloApiDCero confirm`. Verificar con
+`GET http://127.0.0.1:<api.puerto>/health`.
 
 ## Operación
 
-- **Arranque y parada:** `.venv\Scripts\python.exe -m desarrollo_api_dcero`
-  arranca la API en primer plano; `Ctrl+C` la detiene.
+- **Arranque y parada:** como servicio, `nssm start|stop DesarrolloApiDCero`.
+  En desarrollo, `.venv\Scripts\python.exe -m desarrollo_api_dcero` arranca la
+  API en primer plano; `Ctrl+C` la detiene.
 - **Señal de vida:** `GET /health` responde `{"code": 0, "message": "OK", ...}`
   sin autenticación.
 - **Resumen:** `GET /resumen` con el header `X-API-Key` responde
