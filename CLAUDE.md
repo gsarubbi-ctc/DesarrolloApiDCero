@@ -46,8 +46,8 @@ Este archivo gana sobre los skills.
 
 - **Mecanismo de autenticación:** API key estática en el header
   `X-API-Key`. El secreto es `API_KEY`, en `config/.env`, y se compara en
-  tiempo constante con `hmac.compare_digest`. Mientras no se implemente
-  (PRUEB-140), `autenticar` rechaza todo con 401.
+  tiempo constante con `hmac.compare_digest`. Sin header, con header vacío
+  o con otra clave, `autenticar` responde 401/-1. `/health` no se autentica.
 - **Usuario informado a la base:** no aplica. El proyecto no modifica datos
   en ningún sistema, así que ningún SP recibe `@UserID` y
   `obtener_usuario_id` no se implementa.

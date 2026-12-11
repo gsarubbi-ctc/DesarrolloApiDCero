@@ -20,6 +20,7 @@ from desarrollo_api_dcero.config import Settings, cargar_settings
 from desarrollo_api_dcero.errores import CodigoError, ErrorApp
 
 CONFIG_PRUEBA = Path(__file__).parent / "config.test.toml"
+CLAVE_PRUEBA = "clave-de-prueba"
 
 
 @pytest.fixture
@@ -36,6 +37,7 @@ def settings(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Settings:
         monkeypatch.delenv(nombre.upper(), raising=False)
         monkeypatch.delenv(nombre.lower(), raising=False)
     monkeypatch.setenv("CADENA_CONEXION_BD", "Server=prueba;Database=prueba")
+    monkeypatch.setenv("API_KEY", CLAVE_PRUEBA)
     s = cargar_settings(CONFIG_PRUEBA, archivo_env=None)
     return s.model_copy(
         update={"log": s.log.model_copy(update={"carpeta": tmp_path / "logs"})}

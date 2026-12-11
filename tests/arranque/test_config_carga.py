@@ -43,6 +43,14 @@ def test_config_sin_secreto_falla(
         cargar_settings(CONFIG_PRUEBA, archivo_env=None)
 
 
+def test_config_sin_api_key_falla(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("API_KEY")
+    with pytest.raises(ValidationError):
+        cargar_settings(CONFIG_PRUEBA, archivo_env=None)
+
+
 def test_config_host_no_loopback_falla(settings: Settings, tmp_path: Path) -> None:
     archivo = _config_con(tmp_path, 'host = "127.0.0.1"', 'host = "0.0.0.0"')
     with pytest.raises(ValidationError):

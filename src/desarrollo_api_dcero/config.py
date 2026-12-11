@@ -73,6 +73,7 @@ class Settings(BaseSettings):
     log: LogSettings
     bd: BdSettings
     cadena_conexion_bd: SecretStr  # .env o entorno -> CADENA_CONEXION_BD
+    api_key: SecretStr  # .env o entorno -> API_KEY (header X-API-Key)
 
 
 RUTA_CONFIG = raiz_proyecto() / "config" / "config.toml"

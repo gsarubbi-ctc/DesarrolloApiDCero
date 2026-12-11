@@ -51,6 +51,7 @@ scripts\verificar.ps1
 | Clave | Dónde | Para qué |
 |---|---|---|
 | `CADENA_CONEXION_BD` | Secreto | Cadena de conexión a la base SQL Server |
+| `API_KEY` | Secreto | Clave que el consumidor envía en el header `X-API-Key` |
 | `api.host`, `api.puerto` | `config/config.toml` | Dirección de escucha; el host solo admite loopback, y a la red la expone el servidor web |
 | `api.root_path` | `config/config.toml` | Prefijo del proxy, si lo hay; `""` si no |
 | `api.docs_habilitadas` | `config/config.toml` | `false` en los ambientes expuestos: apaga juntos `/docs` y `/openapi.json` |
