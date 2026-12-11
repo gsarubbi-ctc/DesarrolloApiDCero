@@ -10,9 +10,9 @@ acá si ya existe o ya está acordado.
 
 | Interfaz | Qué hace | Estado |
 |---|---|---|
-| `dbo.ParameterList` | Lista los parámetros de `dbo.Parametros`, una fila por parámetro con su nombre, su valor y si está habilitado | Planificado |
+| `dbo.ParameterList` | Lista los parámetros de `dbo.Parametros`, una fila por parámetro con su nombre, su valor y si está habilitado | Implementado |
 
-**`dbo.ParameterList`** (planificado)
+**`dbo.ParameterList`** (implementado)
 
 - Firma:
 
