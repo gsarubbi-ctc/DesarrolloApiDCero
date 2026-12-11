@@ -107,3 +107,20 @@ def test_la_clave_no_se_loguea(app_cerrada: FastAPI, settings: Settings) -> None
     registro = "".join(mensajes)
     assert "intento-secreto" not in registro
     assert settings.api_key.get_secret_value() not in registro
+
+
+def test_openapi_declara_esquema_api_key_en_header(settings: Settings) -> None:
+    esquemas = crear_app(settings).openapi()["components"]["securitySchemes"]
+    assert any(
+        e["type"] == "apiKey" and e["in"] == "header" and e["name"] == "X-API-Key"
+        for e in esquemas.values()
+    )
+
+
+def test_openapi_exige_seguridad_en_rutas_protegidas_y_no_en_health(
+    settings: Settings,
+) -> None:
+    rutas = crear_app(settings).openapi()["paths"]
+    assert rutas["/resumen"]["get"].get("security")
+    # /health no está en el esquema (include_in_schema=False): sin candado.
+    assert "security" not in rutas.get("/health", {}).get("get", {})

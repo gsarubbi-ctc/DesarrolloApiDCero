@@ -48,6 +48,8 @@ Este archivo gana sobre los skills.
   `X-API-Key`. El secreto es `API_KEY`, en `config/.env`, y se compara en
   tiempo constante con `hmac.compare_digest`. Sin header, con header vacío
   o con otra clave, `autenticar` responde 401/-1. `/health` no se autentica.
+  El esquema se declara en el OpenAPI con `APIKeyHeader(auto_error=False)`,
+  lo que habilita el botón Authorize de Swagger sin cambiar el 401/-1.
 - **Usuario informado a la base:** no aplica. El proyecto no modifica datos
   en ningún sistema, así que ningún SP recibe `@UserID` y
   `obtener_usuario_id` no se implementa.
