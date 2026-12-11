@@ -28,7 +28,8 @@ async def contar_parametros_habilitados(bd: Ejecutor) -> int:
     try:
         return await bd.ejecutar(_contar_habilitados)
     except Exception as exc:
-        logger.error("dbo.ParameterList falló: {}", type(exc).__name__)
+        # Tipo y mensaje de la excepción; la cadena de conexión no viaja en ella.
+        logger.error("dbo.ParameterList falló: {}: {}", type(exc).__name__, exc)
         raise ErrorApp(CodigoError.PARAMETROS_NO_DISPONIBLES) from exc
 
 

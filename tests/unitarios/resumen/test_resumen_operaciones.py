@@ -4,6 +4,7 @@ from collections.abc import Callable
 from typing import Any, NamedTuple, cast
 
 import pytest
+from loguru import logger
 from mssql_python import Connection
 
 from desarrollo_api_dcero.errores import CodigoError, ErrorApp
@@ -135,3 +136,21 @@ async def test_reportes_propaga_el_error_del_catalogo() -> None:
     with pytest.raises(ErrorApp) as exc:
         await contar_reportes_habilitados(_rm(error))
     assert exc.value is error
+
+
+@pytest.mark.anyio
+async def test_parametros_registra_tipo_y_mensaje_sin_la_cadena_de_conexion() -> None:
+    mensajes: list[str] = []
+    id_sink = logger.add(lambda m: mensajes.append(str(m)), level="ERROR")
+    try:
+        with pytest.raises(ErrorApp):
+            await contar_parametros_habilitados(
+                _Bd(_Conexion([], ImportError("falta el modulo _ddbc_x")))
+            )
+    finally:
+        logger.remove(id_sink)
+    registro = "".join(mensajes)
+    assert "ImportError" in registro
+    assert "falta el modulo _ddbc_x" in registro
+    assert "Server=" not in registro
+    assert "PWD" not in registro

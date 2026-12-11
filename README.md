@@ -90,8 +90,9 @@ scripts\build.ps1
 
 El script deja `dist\desarrollo_api_dcero\` con el ejecutable y `config\` con
 `config.example.toml` y `.env.example` (sin configuración real ni secretos),
-corre el test de humo (levanta el ejecutable y verifica que `/health`
-responda) y borra `build\` y el `.spec` aunque falle. `sql/` no va en el
+corre el test de humo (levanta el ejecutable, verifica que `/health`
+responda y que `GET /resumen` con una cadena de conexión falsa llegue al driver
+sin `ImportError`) y borra `build\` y el `.spec` aunque falle. `sql/` no va en el
 ejecutable.
 
 ### Aplicar la base
