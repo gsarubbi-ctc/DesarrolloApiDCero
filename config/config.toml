@@ -1,0 +1,18 @@
+# Configuración no sensible. Valores de desarrollo; cada despliegue trae la suya.
+
+[api]
+host = "127.0.0.1"      # solo loopback: a la red la expone el servidor web
+puerto = 8000
+root_path = ""          # prefijo externo del proxy; "" = sin proxy
+docs_habilitadas = true # Swagger UI y openapi.json
+
+[log]
+carpeta = "logs"        # relativa a la raíz del proyecto
+nombre_archivo = "desarrollo_api_dcero"
+nivel = "DEBUG"         # TRACE para ver el detalle de _operaciones
+rotacion = "10 MB"
+retencion = "30 days"
+
+[bd]
+tamano_pool = 5         # conexiones; también limita las operaciones simultáneas
+timeout_segundos = 30   # de cada operación contra la base, y de la conexión

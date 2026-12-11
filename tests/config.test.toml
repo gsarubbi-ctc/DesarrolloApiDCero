@@ -1,0 +1,18 @@
+# Config de prueba: mismas claves que config/config.toml. Versionada, sin secretos.
+
+[api]
+host = "127.0.0.1"
+puerto = 8000
+root_path = ""
+docs_habilitadas = true
+
+[log]
+carpeta = "logs"        # la fixture `settings` la redirige a tmp_path
+nombre_archivo = "desarrollo_api_dcero"
+nivel = "TRACE"
+rotacion = "10 MB"
+retencion = "30 days"
+
+[bd]
+tamano_pool = 2
+timeout_segundos = 5

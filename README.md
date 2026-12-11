@@ -1,0 +1,108 @@
+# DesarrolloApiDCero
+
+API de prueba para quien consume sus datos: le informa, en una sola consulta
+(`GET /resumen`), cuántos parámetros habilitados y cuántos reportes
+habilitados existen en ese momento. Habla con una base SQL Server, de donde
+lee los parámetros, y con ReportsModule, el sistema externo que publica el
+catálogo de reportes. Está hecha en Python con FastAPI y corre en Windows.
+
+## Repositorio
+
+| Dato | Valor |
+|---|---|
+| Nombre | `DesarrolloApiDCero` |
+| URL | `https://github.com/gsarubbi-ctc/DesarrolloApiDCero` |
+| Rama de producción | `main` |
+| Rama de test | `test` |
+
+## Requisitos
+
+- Windows.
+- Python 3.15 o superior.
+- Git.
+- Acceso de red a la base SQL Server y permiso de ejecución sobre
+  `dbo.ParameterList`.
+- Acceso de red a ReportsModule y su token.
+
+## Instalación
+
+```powershell
+git clone https://github.com/gsarubbi-ctc/DesarrolloApiDCero.git
+cd DesarrolloApiDCero
+py -m venv .venv
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+Copy-Item config\.env.example config\.env
+```
+
+Completar los secretos (ver Configuración) y comprobar que todo funciona:
+
+```powershell
+scripts\verificar.ps1
+```
+
+## Configuración
+
+- `config/config.toml`: configuración no sensible, con valores de
+  desarrollo. Cada clave está explicada en el propio archivo.
+- `config/.env`: secretos, no versionado. Su ejemplo, con las claves sin
+  valor, es `config/.env.example`. Una variable de entorno del proceso con el
+  mismo nombre tiene prioridad sobre el archivo.
+
+| Clave | Dónde | Para qué |
+|---|---|---|
+| `CADENA_CONEXION_BD` | Secreto | Cadena de conexión a la base SQL Server |
+| `api.host`, `api.puerto` | `config/config.toml` | Dirección de escucha; el host solo admite loopback, y a la red la expone el servidor web |
+| `api.root_path` | `config/config.toml` | Prefijo del proxy, si lo hay; `""` si no |
+| `api.docs_habilitadas` | `config/config.toml` | `false` en los ambientes expuestos: apaga juntos `/docs` y `/openapi.json` |
+| `log.nivel` | `config/config.toml` | `INFO` fuera de desarrollo |
+| `bd.timeout_segundos`, `bd.tamano_pool` | `config/config.toml` | Timeout de cada operación contra la base y tamaño del pool |
+
+## Ejecución y verificación
+
+```powershell
+.venv\Scripts\python.exe -m desarrollo_api_dcero
+
+scripts\verificar.ps1
+```
+
+La verificación corre lint, formato, tipos y tests, sin los de integración.
+Los tests de integración, que necesitan la base y ReportsModule disponibles,
+se ejecutan con:
+
+```powershell
+.venv\Scripts\python.exe -m pytest -m integration
+```
+
+## Despliegue
+
+1. Aplicar a la base los scripts de `sql/`, todos, ordenados
+   alfabéticamente por ruta. Son idempotentes: se pueden aplicar en cada
+   despliegue.
+2. Primer despliegue: en el host, completar `config/config.toml` y
+   `config/.env` a partir de sus ejemplos.
+3. Despliegues siguientes: reemplazar el código y conservar `config/`.
+4. Se distribuye como ejecutable de Windows (PyInstaller, modo onedir) que
+   corre como servicio de Windows. `sql/` no va en el ejecutable.
+5. Detrás del proxy, configurar el mismo prefijo en `api.root_path`.
+
+## Operación
+
+- **Arranque y parada:** `.venv\Scripts\python.exe -m desarrollo_api_dcero`
+  arranca la API en primer plano; `Ctrl+C` la detiene.
+- **Señal de vida:** `GET /health` responde `{"code": 0, "message": "OK", ...}`
+  sin autenticación.
+- **Logs:** carpeta `logs/`, un archivo por arranque, llamado
+  `desarrollo_api_dcero_<fecha>_<run_id>.log`. Rotan a los 10 MB y se
+  conservan 30 días (`log.rotacion` y `log.retencion`).
+- **Diagnóstico:** cada petición lleva un `request_id`, que viaja en el
+  header `X-Request-ID` de la respuesta, en su cuerpo y en el log. Se sigue
+  una petición buscando `req=<request_id>` en el archivo de log.
+
+## Documentación
+
+- [Funcional](docs/funcional.md): qué hace el sistema, sus reglas y sus errores.
+- [CONTRACTS.md](docs/CONTRACTS.md): interfaces internas y referencias a los contratos externos.
+- [ADRs](docs/adr/): decisiones de arquitectura registradas.
+- [OpenAPI de ReportsModule](docs/integrations/reportsmodule/openapi.json): contrato del sistema externo.
+- OpenAPI de esta API: se genera en `/openapi.json`, con la API en ejecución.
+- [CLAUDE.md](CLAUDE.md): criterios que rigen el desarrollo.
