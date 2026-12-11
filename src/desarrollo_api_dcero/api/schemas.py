@@ -16,6 +16,13 @@ class Respuesta[T](BaseModel):
     request_id: str
 
 
+class Resumen(BaseModel):
+    """Cantidades de parámetros y reportes habilitados al momento de la consulta."""
+
+    parametros_habilitados: int
+    reportes_habilitados: int
+
+
 def respuestas_error(*errores: CodigoError) -> dict[int | str, dict[str, Any]]:
     """Arma el `responses=` de una ruta: un ejemplo por error, agrupados por status.
 

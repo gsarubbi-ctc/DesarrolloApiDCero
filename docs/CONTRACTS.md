@@ -61,10 +61,10 @@ acá si ya existe o ya está acordado.
 
 | Interfaz | Qué hace | Estado |
 |---|---|---|
-| `obtener_resumen` | Informa cuántos parámetros habilitados y cuántos reportes habilitados hay en el momento de la consulta | Planificado |
-| `GET /resumen` | Expone el resumen al consumidor, bajo autenticación | Planificado |
+| `obtener_resumen` | Informa cuántos parámetros habilitados y cuántos reportes habilitados hay en el momento de la consulta | Implementado |
+| `GET /resumen` | Expone el resumen al consumidor, bajo autenticación | Implementado |
 
-**`obtener_resumen`** (planificado)
+**`obtener_resumen`** (implementado)
 
 - Firma:
 
@@ -79,6 +79,16 @@ acá si ya existe o ya está acordado.
 - Efectos: solo lectura, en la base y en ReportsModule.
 - La implementa: PRUEB-143 (T4).
 - La esperan: su propio router (`GET /resumen`), también de PRUEB-143.
+
+**`GET /resumen`** (implementado)
+
+- Firma: `GET /resumen`, con header `X-API-Key`. No declara entrada: la
+  query string y el cuerpo se ignoran.
+- Resultado: `200`, `code` 0, `data = {"parametros_habilitados": n,
+  "reportes_habilitados": m}`.
+- Errores: `401/-1`, `500/-2`, `502/-1` y `504/-1`; con error, `data` es null.
+- Efectos: solo lectura; sin caché entre consultas.
+- La implementa: PRUEB-143 (T4), en `api/routers/resumen.py`.
 
 ## Contratos externos
 

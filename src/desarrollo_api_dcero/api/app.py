@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from loguru import logger
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from desarrollo_api_dcero.api.routers import resumen
 from desarrollo_api_dcero.api.schemas import Respuesta
 from desarrollo_api_dcero.api.seguridad import autenticar
 from desarrollo_api_dcero.config import Settings, cargar_settings
@@ -29,7 +30,7 @@ _ERROR_POR_STATUS = {
     405: CodigoError.METODO_NO_PERMITIDO,
 }
 # Routers del proyecto: uno por recurso. `crear_app` los registra a todos.
-_ROUTERS: tuple[APIRouter, ...] = ()
+_ROUTERS: tuple[APIRouter, ...] = (resumen.router,)
 
 
 def crear_app_desde_config() -> FastAPI:

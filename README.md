@@ -94,6 +94,10 @@ se ejecutan con:
   arranca la API en primer plano; `Ctrl+C` la detiene.
 - **Señal de vida:** `GET /health` responde `{"code": 0, "message": "OK", ...}`
   sin autenticación.
+- **Resumen:** `GET /resumen` con el header `X-API-Key` responde
+  `{"code": 0, "data": {"parametros_habilitados": n, "reportes_habilitados": m}, ...}`.
+  Errores: `401/-1`, `500/-2` (parámetros), `502/-1` y `504/-1` (catálogo de
+  reportes). No guarda resultados: cada consulta lee la base y ReportsModule.
 - **Logs:** carpeta `logs/`, un archivo por arranque, llamado
   `desarrollo_api_dcero_<fecha>_<run_id>.log`. Rotan a los 10 MB y se
   conservan 30 días (`log.rotacion` y `log.retencion`).

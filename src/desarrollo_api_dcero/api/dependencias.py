@@ -4,6 +4,7 @@ from fastapi import Request
 
 from desarrollo_api_dcero.config import Settings
 from desarrollo_api_dcero.db.sesion import BaseDatos
+from desarrollo_api_dcero.services.integraciones.reportsmodule import ReportsModule
 
 
 def obtener_settings(request: Request) -> Settings:
@@ -26,3 +27,8 @@ def obtener_bd(request: Request) -> BaseDatos:
     """Devuelve la base de datos creada en el lifespan de la app."""
     bd: BaseDatos = request.app.state.bd
     return bd
+
+
+def obtener_reportsmodule(request: Request) -> ReportsModule:
+    """Devuelve el adaptador de ReportsModule, sobre el cliente HTTP del lifespan."""
+    return ReportsModule(request.app.state.cliente_reportsmodule)
