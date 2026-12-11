@@ -31,9 +31,9 @@ acá si ya existe o ya está acordado.
 
 | Interfaz | Qué hace | Estado |
 |---|---|---|
-| `ReportsModule.obtener_catalogo` | Obtiene el catálogo de reportes que publica ReportsModule y traduce sus fallas a los errores del catálogo | Planificado |
+| `ReportsModule.obtener_catalogo` | Obtiene el catálogo de reportes que publica ReportsModule y traduce sus fallas a los errores del catálogo | Implementado |
 
-**`ReportsModule.obtener_catalogo`** (planificado)
+**`ReportsModule.obtener_catalogo`** (implementado)
 
 - Firma:
 

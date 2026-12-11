@@ -16,3 +16,7 @@ retencion = "30 days"
 [bd]
 tamano_pool = 2
 timeout_segundos = 5
+
+[reportsmodule]
+url = "http://reportsmodule.test/RestAPIs/ctcReportsModule"
+timeout_segundos = 3

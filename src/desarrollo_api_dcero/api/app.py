@@ -6,6 +6,7 @@ import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager
 
+import httpx
 from fastapi import APIRouter, Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -45,8 +46,18 @@ def crear_app(settings: Settings) -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         """Crea los recursos compartidos al arrancar y los cierra al apagar."""
         app.state.bd = BaseDatos(settings)
+        app.state.cliente_reportsmodule = httpx.AsyncClient(
+            base_url=settings.reportsmodule.url,
+            timeout=settings.reportsmodule.timeout_segundos,
+            headers={
+                "Authorization": "Bearer "
+                + settings.reportsmodule_token.get_secret_value()
+            },
+            follow_redirects=False,
+        )
         logger.info("API iniciada")
         yield
+        await app.state.cliente_reportsmodule.aclose()
         app.state.bd.cerrar()
         logger.info("API detenida")
 

@@ -52,6 +52,8 @@ scripts\verificar.ps1
 |---|---|---|
 | `CADENA_CONEXION_BD` | Secreto | Cadena de conexión a la base SQL Server |
 | `API_KEY` | Secreto | Clave que el consumidor envía en el header `X-API-Key` |
+| `REPORTSMODULE_TOKEN` | Secreto | Bearer token con el que la API consulta a ReportsModule |
+| `reportsmodule.url`, `reportsmodule.timeout_segundos` | `config/config.toml` | URL base de ReportsModule (con el prefijo `/RestAPIs/ctcReportsModule`) y espera máxima por su respuesta |
 | `api.host`, `api.puerto` | `config/config.toml` | Dirección de escucha; el host solo admite loopback, y a la red la expone el servidor web |
 | `api.root_path` | `config/config.toml` | Prefijo del proxy, si lo hay; `""` si no |
 | `api.docs_habilitadas` | `config/config.toml` | `false` en los ambientes expuestos: apaga juntos `/docs` y `/openapi.json` |

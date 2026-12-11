@@ -38,6 +38,7 @@ def settings(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Settings:
         monkeypatch.delenv(nombre.lower(), raising=False)
     monkeypatch.setenv("CADENA_CONEXION_BD", "Server=prueba;Database=prueba")
     monkeypatch.setenv("API_KEY", CLAVE_PRUEBA)
+    monkeypatch.setenv("REPORTSMODULE_TOKEN", "token-reportsmodule-de-prueba")
     s = cargar_settings(CONFIG_PRUEBA, archivo_env=None)
     return s.model_copy(
         update={"log": s.log.model_copy(update={"carpeta": tmp_path / "logs"})}

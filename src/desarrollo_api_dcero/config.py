@@ -64,6 +64,13 @@ class BdSettings(_Seccion):
     timeout_segundos: int
 
 
+class ReportsModuleSettings(_Seccion):
+    """Sección `reportsmodule` de config.toml."""
+
+    url: str
+    timeout_segundos: int
+
+
 class Settings(BaseSettings):
     """Settings tipados: secciones de config.toml + secretos de .env o del entorno."""
 
@@ -72,8 +79,10 @@ class Settings(BaseSettings):
     api: ApiSettings
     log: LogSettings
     bd: BdSettings
+    reportsmodule: ReportsModuleSettings
     cadena_conexion_bd: SecretStr  # .env o entorno -> CADENA_CONEXION_BD
     api_key: SecretStr  # .env o entorno -> API_KEY (header X-API-Key)
+    reportsmodule_token: SecretStr  # .env o entorno -> REPORTSMODULE_TOKEN
 
 
 RUTA_CONFIG = raiz_proyecto() / "config" / "config.toml"

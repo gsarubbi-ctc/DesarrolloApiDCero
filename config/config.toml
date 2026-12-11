@@ -16,3 +16,7 @@ retencion = "30 days"
 [bd]
 tamano_pool = 5         # conexiones; también limita las operaciones simultáneas
 timeout_segundos = 30   # de cada operación contra la base, y de la conexión
+
+[reportsmodule]
+url = "https://reportsmodule.example/RestAPIs/ctcReportsModule"  # incluye el prefijo del servidor
+timeout_segundos = 10   # máximo de espera por la respuesta; al vencer, 504/-1
