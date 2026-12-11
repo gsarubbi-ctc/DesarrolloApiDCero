@@ -85,4 +85,4 @@ acá si ya existe o ya está acordado.
 | Sistema o base | Qué se usa | Documento | Acceso |
 |---|---|---|---|
 | Base de datos, objetos propios | `dbo.ParameterList`, que lee la tabla preexistente `dbo.Parametros` | `sql/` | `src/desarrollo_api_dcero/services/resumen/` |
-| ReportsModule | Catálogo de reportes | `docs/integrations/reportsmodule/openapi.json` | `src/desarrollo_api_dcero/services/integraciones/reportsmodule.py` |
+| ReportsModule | `GET /api/Reportes_Unificados` (catálogo de reportes; servidor `/RestAPIs/ctcReportsModule`, Bearer) | `docs/integrations/reportsmodule/openapi.json` | `src/desarrollo_api_dcero/services/integraciones/reportsmodule.py` |
